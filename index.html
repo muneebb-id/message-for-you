@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Pesan Buat Kamu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4757;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff6b81;
+        }
+
+        #noBtn {
+            background-color: #ced4da;
+            color: #2d3436;
+            position: absolute;
+            left: 170px; /* Posisi awal */
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4757;
+            font-size: 20px;
+            user-select: none;
+            animation: moveUp 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .success-screen {
+            display: none;
+        }
+
+        .success-screen img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            font-size: 20px;
+            color: #d63031;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div id="askScreen">
+            <h1>Hai Ian Sopiannn... ❤️</h1>
+            <p>Aku udah lama mau bilang ini, tapi rasanya lebih seru kalau lewat sini. <br><br> <strong>Kamu mau nggak jadi pacarku?</strong></p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Mau!</button>
+                <button id="noBtn" onmouseover="moveButton()">Gak Mau</button>
+            </div>
+        </div>
+
+        <div id="successScreen" class="success-screen">
+            <div style="font-size: 60px;">🥰</div>
+            <p class="success-message">Yeeayy! I love you! ❤️</p>
+            <p>Nanti kita jalan ya!</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk membuat tombol "Gak Mau" lari
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            // Menghitung batas aman agar tombol tidak keluar layar
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Fungsi saat dia klik "Mau"
+        function celebrate() {
+            document.getElementById('askScreen').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            
+            // Efek hujan hati
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
